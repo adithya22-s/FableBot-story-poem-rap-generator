@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your AI Creation ✨</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .box {
+            background: url("{{ bg_url }}") center/cover no-repeat;
+            color: white;
+            text-shadow: 1px 1px 4px black;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            min-height: 150px;
+            position: relative;
+        }
+        .cursor { display: inline-block; width: 3px; background: white; animation: blink 0.7s infinite; margin-left: 2px; }
+        @keyframes blink { 0%,50%{opacity:1;}51%,100%{opacity:0;} }
+
+        /* Loader */
+        .loader { font-size: 1.2rem; font-weight: bold; display: flex; justify-content:center; align-items:center; margin-top:20px; }
+        .dots span { display:inline-block; width:8px; height:8px; margin:0 2px; background:white; border-radius:50%; animation:bounce 1s infinite; }
+        .dots span:nth-child(2){animation-delay:0.2s;}
+        .dots span:nth-child(3){animation-delay:0.4s;}
+        @keyframes bounce {0%,80%,100%{transform:scale(0);}40%{transform:scale(1);} }
+
+        #story-container{display:none;}
+
+        /* Share Buttons */
+        .share-buttons{margin-top:20px;}
+        .share-buttons button{padding:10px 16px;margin:5px;border:none;border-radius:8px;font-size:0.9rem;cursor:pointer;font-weight:bold;transition:0.3s;}
+        .whatsapp{background:#25D366;color:white;}
+        .twitter{background:#1DA1F2;color:white;}
+        .copy{background:#FF5722;color:white;}
+        .share-buttons button:hover{opacity:0.8;transform:scale(1.05);}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Your AI {{ genre }} in {{ language }} ✨</h1>
+
+        <div id="loader" class="loader">
+            🤖 AI is thinking<span class="dots"><span></span><span></span><span></span></span>
+        </div>
+
+        <div id="story-container" class="box">
+            <p id="story"></p><span class="cursor"></span>
+        </div>
+
+        <h3>🎧 Listen to it:</h3>
+        <audio controls>
+            <source src="{{ url_for('static', filename='story.mp3') }}" type="audio/mpeg">
+            Your browser does not support audio playback.
+        </audio>
+
+        <br><br>
+        <h3>⬇ Download Options</h3>
+        <a href="/download/text"><button>📄 Download Text</button></a>
+        <a href="/download/audio"><button>🎵 Download Audio</button></a>
+
+        <div class="share-buttons">
+            <h3>🔗 Share Your Story</h3>
+            <button class="whatsapp" onclick="shareWhatsApp()">WhatsApp</button>
+            <button class="twitter" onclick="shareTwitter()">Twitter</button>
+            <button class="copy" onclick="copyStory()">Copy Text</button>
+        </div>
+
+        <br><br>
+        <a href="/"><button>🔙 Generate Another</button></a>
+    </div>
+
+    <script>
+        const storyText = `{{ story | safe }}`;
+        const storyElement = document.getElementById("story");
+        const loader = document.getElementById("loader");
+        const storyBox = document.getElementById("story-container");
+        let i = 0;
+
+        function typeWriter() {
+            if (i < storyText.length) {
+                storyElement.innerHTML += storyText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+
+        window.onload = function() {
+            setTimeout(()=>{
+                loader.style.display="none";
+                storyBox.style.display="block";
+                typeWriter();
+            },2500);
+        }
+
+        function shareWhatsApp(){
+            const url=`https://wa.me/?text=${encodeURIComponent(storyText)}`;
+            window.open(url,"_blank");
+        }
+        function shareTwitter(){
+            const url=`https://twitter.com/intent/tweet?text=${encodeURIComponent(storyText)}`;
+            window.open(url,"_blank");
+        }
+        function copyStory(){
+            navigator.clipboard.writeText(storyText).then(()=>{alert("Story copied! ✨");});
+        }
+    </script>
+</body>
+</html>

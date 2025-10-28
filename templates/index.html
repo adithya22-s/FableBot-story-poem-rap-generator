@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> FABLEBOT-AI Story / Poem Generator 🌍✨</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>FABLEBOT - Story / Poem / Rap Generator</h1>
+        <form method="POST">
+            <label> Enter a Theme:</label><br>
+            <input type="text" name="theme" placeholder="e.g. Love, Space, Adventure" required><br><br>
+
+            <label>🎭 Choose Genre:</label><br>
+            <select name="genre">
+                <option>story</option>
+                <option>poem</option>
+                <option>rap</option>
+            </select><br><br>
+
+            <label>🌐 Choose Language:</label><br>
+            <select name="language">
+                {% for lang in languages %}
+                    <option>{{ lang }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <button type="submit">Generate Magic ✨</button>
+        </form>
+    </div>
+</body>
+</html>
